@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Protected Access</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f0f10;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: #1a1a1d;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.4);
+      text-align: center;
+      width: 300px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      margin-top: 15px;
+      width: 100%;
+      padding: 10px;
+      background: steelblue;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: rgb(67, 152, 221);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Protected Access</h2>
+    <p>Enter the code to access content :</p>
+    <input id="code" type="password" placeholder="Access code" />
+    <button onclick="check()">Enter</button>
+  </div>  
+  <script>
+    function check() {
+      const code = document.getElementById("code").value;
+      const correctCode = "9312"; // 🔐 Change ce code
+      const driveLink = "google.com"; // 🔗 Mets ton lien ici
+
+      if (code === correctCode) {
+        window.location.href = driveLink;
+      } else {
+        alert("Code you entered is incorrect !");
+      }
+    }
+  </script>
+</body>
+</html>
